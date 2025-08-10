@@ -24,10 +24,12 @@ export default function Home() {
         if(res.status === 404) {
           alert("City not found");
           setCity("");
+          setWeatherData(null)
           return;
         } else {
           alert("An error occurred while fetching the weather data");
           setCity("");
+          setWeatherData(null)
           return;
         }
       }
@@ -47,7 +49,7 @@ export default function Home() {
         <h1 className="text-center text-3xl font-bold text-sky-400" data-aos="fade-left">Weather App {`${new Date().getDate()}:${new Date().getMonth() + 1}:${new Date().getFullYear()}`}</h1>
         <div className="flex justify-center mt-4 gap-2" data-aos="fade-right">
           <input type="text" placeholder="Enter city..." value={city} onChange={(e)=>setCity(e.target.value)} className="border-2 border-sky-500 w-full rounded-md p-2" data-aos="fade-left"/>
-          <button type="button" onClick={handleSearcg} className="bg-gradient-to-br from-sky-200 to-sky-400 p-2 rounded-md text-sky-700 font-bold" data-aos="fade-right">Search</button>
+          <button type="button" onClick={handleSearcg} className="cursor-pointer bg-gradient-to-br from-sky-200 to-sky-400 p-2 rounded-md text-sky-700 font-bold hover:bg-gradient-to-br hover:from-sky-400 hover:to-sky-200" data-aos="fade-right">Search</button>
         </div>
 
         
@@ -64,7 +66,7 @@ export default function Home() {
           }
           {!weatherData && (
           <div className="mt-6 text-center">
-            <p className="text-lg text-shadow-lg text-shadow-sky-200 text-sky-700">Enter a city to get the weather information.</p>
+            <p className="text-lg text-shadow-lg text-shadow-sky-200 text-sky-700" data-aos="zoom-in">Enter a city to get the weather information.</p>
           </div>
         )}
       </div>
